@@ -2,7 +2,7 @@
 
 from PySide6.QtCore import Qt
 
-from Pyside6.QtWidgets import(
+from PySide6.QtWidgets import(
     QDialog,
     QVBoxLayout,
     QLabel,
