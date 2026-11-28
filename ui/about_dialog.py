@@ -2,11 +2,13 @@
 
 from PySide6.QtCore import Qt
 
-from Pyside6.QtWidgets import(QDialog,
-                              QVBoxLayout,
-                              QLabel,
-                              QPushButton,
-                              QHBoxLayout)
+from Pyside6.QtWidgets import(
+    QDialog,
+    QVBoxLayout,
+    QLabel,
+    QPushButton,
+    QHBoxLayout
+    )
 
 class AboutDialog(QDialog):
     """Display application and developer information"""
