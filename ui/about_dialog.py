@@ -1,5 +1,8 @@
 """About dialog for Yarrow-Mullein Bank"""
 
+__author__ = "Kavya Merai"
+__version__ = "1.0.0"
+
 from PySide6.QtCore import Qt
 
 from PySide6.QtWidgets import(

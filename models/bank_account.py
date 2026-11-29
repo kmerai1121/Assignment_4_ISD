@@ -1,5 +1,8 @@
 """Bank account"""
 
+__author__ = "Kavya Merai"
+__version__ = "1.0.0"
+
 from decimal import Decimal, InvalidOperation
 
 from models.account_status import AccountStatus
