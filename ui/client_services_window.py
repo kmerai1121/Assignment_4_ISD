@@ -59,79 +59,79 @@ class ClientServicesWindow(MainWindow):
 
 
     
-def load_client_data(self) -> list:
-    """Return sample client and account information."""
+    def load_client_data(self) -> list:
+        """Return sample client and account information."""
 
-    return [
-        [
-            "1001",
-            "Ava",
-            "Thompson",
-            "ava.thompson@example.com",
+        return [
             [
+                "1001",
+                "Ava",
+                "Thompson",
+                "ava.thompson@example.com",
                 [
-                    "700001",
-                    "1001",
-                    "2450.75",
-                    str(AccountStatus.ACTIVE.value)
-                ],
-                [
-                    "700002",
-                    "1001",
-                    "800.00",
-                    str(AccountStatus.INACTIVE.value)
+                    [
+                        "700001",
+                        "1001",
+                        "2450.75",
+                        str(AccountStatus.ACTIVE.value)
+                    ],
+                    [
+                        "700002",
+                        "1001",
+                        "800.00",
+                        str(AccountStatus.INACTIVE.value)
+                    ]
                 ]
-            ]
-        ],
-        [
-            "1002",
-            "Liam",
-            "Anderson",
-            "liam.anderson@example.com",
+            ],
             [
+                "1002",
+                "Liam",
+                "Anderson",
+                "liam.anderson@example.com",
                 [
-                    "700003",
-                    "1002",
-                    "5320.40",
-                    str(AccountStatus.ACTIVE.value)
+                    [
+                        "700003",
+                        "1002",
+                        "5320.40",
+                        str(AccountStatus.ACTIVE.value)
+                    ]
                 ]
-            ]
-        ],
-        [
-            "1003",
-            "Olivia",
-            "Martin",
-            "olivia.martin@example.com",
+            ],
             [
+                "1003",
+                "Olivia",
+                "Martin",
+                "olivia.martin@example.com",
                 [
-                    "700004",
-                    "1003",
-                    "1200.00",
-                    str(AccountStatus.ACTIVE.value)
-                ],
-                [
-                    "700005",
-                    "1003",
-                    "0.00",
-                    str(AccountStatus.CLOSED.value)
+                    [
+                        "700004",
+                        "1003",
+                        "1200.00",
+                        str(AccountStatus.ACTIVE.value)
+                    ],
+                    [
+                        "700005",
+                        "1003",
+                        "0.00",
+                        str(AccountStatus.CLOSED.value)
+                    ]
                 ]
-            ]
-        ],
-        [
-            "1004",
-            "Noah",
-            "Wilson",
-            "noah.wilson@example.com",
+            ],
             [
+                "1004",
+                "Noah",
+                "Wilson",
+                "noah.wilson@example.com",
                 [
-                    "700006",
-                    "1004",
-                    "975.25",
-                    str(AccountStatus.ACTIVE.value)
+                    [
+                        "700006",
+                        "1004",
+                        "975.25",
+                        str(AccountStatus.ACTIVE.value)
+                    ]
                 ]
             ]
         ]
-    ]
 
     
     def initialize_widgets(self) -> None:
