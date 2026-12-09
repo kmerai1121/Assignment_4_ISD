@@ -67,11 +67,11 @@ API Documentation
 This section provides the API documentation for the
 Yarrow-Mullein Bank Client Services application.
 
-Application Modules
--------------------
+Client Services Window
+----------------------
 
-.. automodule:: ui.client_services_window
-   :members:
+.. autoclass:: ui.client_services_window.ClientServicesWindow
+   :members: search_client, show_about_dialog
    :undoc-members:
    :show-inheritance:
 

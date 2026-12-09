@@ -22,15 +22,22 @@ extensions = [
 # HTML documentation theme
 html_theme = "sphinx_rtd_theme"
 
-# Automatically document class members.
+# Autodoc configuration
 autodoc_default_options = {
     "members": True,
     "undoc-members": True,
-    "inherited-members": True,
+    "inherited-members": False,
     "show-inheritance": True,
-    "special-members": True,
     "private-members": False,
+    "special-members": False,
     "member-order": "alphabetical",
 }
 
+# Do not document inherited Qt/PySide methods.
+autodoc_inherit_docstrings = False
+
+# Display type hints in descriptions.
 autodoc_typehints = "description"
+
+# Keep documentation output clean.
+nitpicky = False
