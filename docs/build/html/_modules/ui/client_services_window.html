@@ -1,0 +1,496 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ui.client_services_window &mdash; BankAccount Manager 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            BankAccount Manager
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html#api-documentation">API Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">BankAccount Manager</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">ui.client_services_window</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for ui.client_services_window</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Defines the ClientServicesWindow class."""</span>
+
+<span class="n">__author__</span> <span class="o">=</span> <span class="s2">"Kavya Merai"</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s2">"1.0.0"</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PySide6.QtCore</span><span class="w"> </span><span class="kn">import</span> <span class="n">Qt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PySide6.QtWidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">QTableWidgetItem</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ui.base.main_window</span><span class="w"> </span><span class="kn">import</span> <span class="n">MainWindow</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ui.client_transaction_dialog</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientTransactionDialog</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ui.about_dialog</span><span class="w"> </span><span class="kn">import</span> <span class="n">AboutDialog</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">models.account_status</span><span class="w"> </span><span class="kn">import</span> <span class="n">AccountStatus</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">models.bank_account</span><span class="w"> </span><span class="kn">import</span> <span class="n">BankAccount</span>
+
+<div class="viewcode-block" id="ClientServicesWindow">
+<a class="viewcode-back" href="../../api.html#ui.client_services_window.ClientServicesWindow">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClientServicesWindow</span><span class="p">(</span><span class="n">MainWindow</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Main window for searching bank clients"""</span>
+
+    
+<div class="viewcode-block" id="ClientServicesWindow.__init__">
+<a class="viewcode-back" href="../../api.html#ui.client_services_window.ClientServicesWindow.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">setWindowTitle</span><span class="p">(</span><span class="s2">"Yarrow-Mullein Bank :: Client Services"</span><span class="p">)</span>
+
+        <span class="c1"># Connect instructor-provided menu actions and widgets</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">exit_action</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exit_action</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clear_action</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clear_action</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">about_action</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_about_action</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">client_number_line_edit</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client_number_line_edit</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_button</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_search_button</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_error_label</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_search_error_label</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name_label</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name_label</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">email_label</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_email_label</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">account_table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_account_table</span>
+
+        <span class="c1"># Load client information</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clients</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_client_data</span><span class="p">()</span>
+
+        <span class="c1"># Initialize the window</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">initialize_widgets</span><span class="p">()</span>
+
+        <span class="c1"># Connect menu actions</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">exit_action</span><span class="o">.</span><span class="n">triggered</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clear_action</span><span class="o">.</span><span class="n">triggered</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">clear_form</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">about_action</span><span class="o">.</span><span class="n">triggered</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">show_about_dialog</span><span class="p">)</span>
+
+        <span class="c1"># Connect search</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_button</span><span class="o">.</span><span class="n">clicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">search_client</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">client_number_line_edit</span><span class="o">.</span><span class="n">textChanged</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">client_number_changed</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Connect account table double-click</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">account_table</span><span class="o">.</span><span class="n">cellDoubleClicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">account_row_double_clicked</span>
+        <span class="p">)</span></div>
+
+
+
+    
+<div class="viewcode-block" id="ClientServicesWindow.load_client_data">
+<a class="viewcode-back" href="../../api.html#ui.client_services_window.ClientServicesWindow.load_client_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_client_data</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return sample client and account information."""</span>
+
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="p">[</span>
+                <span class="s2">"1001"</span><span class="p">,</span>
+                <span class="s2">"Ava"</span><span class="p">,</span>
+                <span class="s2">"Thompson"</span><span class="p">,</span>
+                <span class="s2">"ava.thompson@example.com"</span><span class="p">,</span>
+                <span class="p">[</span>
+                    <span class="p">[</span>
+                        <span class="s2">"700001"</span><span class="p">,</span>
+                        <span class="s2">"1001"</span><span class="p">,</span>
+                        <span class="s2">"2450.75"</span><span class="p">,</span>
+                        <span class="nb">str</span><span class="p">(</span><span class="n">AccountStatus</span><span class="o">.</span><span class="n">ACTIVE</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+                    <span class="p">],</span>
+                    <span class="p">[</span>
+                        <span class="s2">"700002"</span><span class="p">,</span>
+                        <span class="s2">"1001"</span><span class="p">,</span>
+                        <span class="s2">"800.00"</span><span class="p">,</span>
+                        <span class="nb">str</span><span class="p">(</span><span class="n">AccountStatus</span><span class="o">.</span><span class="n">INACTIVE</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+                    <span class="p">]</span>
+                <span class="p">]</span>
+            <span class="p">],</span>
+            <span class="p">[</span>
+                <span class="s2">"1002"</span><span class="p">,</span>
+                <span class="s2">"Liam"</span><span class="p">,</span>
+                <span class="s2">"Anderson"</span><span class="p">,</span>
+                <span class="s2">"liam.anderson@example.com"</span><span class="p">,</span>
+                <span class="p">[</span>
+                    <span class="p">[</span>
+                        <span class="s2">"700003"</span><span class="p">,</span>
+                        <span class="s2">"1002"</span><span class="p">,</span>
+                        <span class="s2">"5320.40"</span><span class="p">,</span>
+                        <span class="nb">str</span><span class="p">(</span><span class="n">AccountStatus</span><span class="o">.</span><span class="n">ACTIVE</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+                    <span class="p">]</span>
+                <span class="p">]</span>
+            <span class="p">],</span>
+            <span class="p">[</span>
+                <span class="s2">"1003"</span><span class="p">,</span>
+                <span class="s2">"Olivia"</span><span class="p">,</span>
+                <span class="s2">"Martin"</span><span class="p">,</span>
+                <span class="s2">"olivia.martin@example.com"</span><span class="p">,</span>
+                <span class="p">[</span>
+                    <span class="p">[</span>
+                        <span class="s2">"700004"</span><span class="p">,</span>
+                        <span class="s2">"1003"</span><span class="p">,</span>
+                        <span class="s2">"1200.00"</span><span class="p">,</span>
+                        <span class="nb">str</span><span class="p">(</span><span class="n">AccountStatus</span><span class="o">.</span><span class="n">ACTIVE</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+                    <span class="p">],</span>
+                    <span class="p">[</span>
+                        <span class="s2">"700005"</span><span class="p">,</span>
+                        <span class="s2">"1003"</span><span class="p">,</span>
+                        <span class="s2">"0.00"</span><span class="p">,</span>
+                        <span class="nb">str</span><span class="p">(</span><span class="n">AccountStatus</span><span class="o">.</span><span class="n">CLOSED</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+                    <span class="p">]</span>
+                <span class="p">]</span>
+            <span class="p">],</span>
+            <span class="p">[</span>
+                <span class="s2">"1004"</span><span class="p">,</span>
+                <span class="s2">"Noah"</span><span class="p">,</span>
+                <span class="s2">"Wilson"</span><span class="p">,</span>
+                <span class="s2">"noah.wilson@example.com"</span><span class="p">,</span>
+                <span class="p">[</span>
+                    <span class="p">[</span>
+                        <span class="s2">"700006"</span><span class="p">,</span>
+                        <span class="s2">"1004"</span><span class="p">,</span>
+                        <span class="s2">"975.25"</span><span class="p">,</span>
+                        <span class="nb">str</span><span class="p">(</span><span class="n">AccountStatus</span><span class="o">.</span><span class="n">ACTIVE</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+                    <span class="p">]</span>
+                <span class="p">]</span>
+            <span class="p">]</span>
+        <span class="p">]</span></div>
+
+
+    
+<div class="viewcode-block" id="ClientServicesWindow.initialize_widgets">
+<a class="viewcode-back" href="../../api.html#ui.client_services_window.ClientServicesWindow.initialize_widgets">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize_widgets</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Set the main window to its initial state."""</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">name_label</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">email_label</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_error_label</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_error_label</span><span class="o">.</span><span class="n">hide</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_button</span><span class="o">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">account_table</span><span class="o">.</span><span class="n">setRowCount</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">client_number_line_edit</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_button</span><span class="o">.</span><span class="n">setDefault</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">client_number_line_edit</span><span class="o">.</span><span class="n">setFocus</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="ClientServicesWindow.client_number_changed">
+<a class="viewcode-back" href="../../api.html#ui.client_services_window.ClientServicesWindow.client_number_changed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">client_number_changed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Reset the search results when the client number changes."""</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">name_label</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">email_label</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_error_label</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_error_label</span><span class="o">.</span><span class="n">hide</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_button</span><span class="o">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">account_table</span><span class="o">.</span><span class="n">setRowCount</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">client_number_line_edit</span><span class="o">.</span><span class="n">setFocus</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="ClientServicesWindow.search_client">
+<a class="viewcode-back" href="../../api.html#ui.client_services_window.ClientServicesWindow.search_client">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">search_client</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Search for a client using the entered client number."""</span>
+
+        <span class="n">client_number</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">client_number_line_edit</span><span class="o">.</span><span class="n">text</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">client_number_line_edit</span><span class="o">.</span><span class="n">setFocus</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">client_number_line_edit</span><span class="o">.</span><span class="n">selectAll</span><span class="p">()</span>
+
+        <span class="c1"># Search for the client.</span>
+
+        <span class="n">client</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">for</span> <span class="n">client_data</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="p">:</span>
+
+            <span class="k">if</span> <span class="n">client_data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">client_number</span><span class="p">:</span>
+
+                <span class="n">client</span> <span class="o">=</span> <span class="n">client_data</span>
+
+                <span class="k">break</span>
+
+        <span class="c1"># Display an error if the client does not exist.</span>
+
+        <span class="k">if</span> <span class="n">client</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">search_error_label</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span>
+                <span class="s2">"Client not found"</span>
+            <span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">search_error_label</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+            <span class="k">return</span>
+
+        <span class="c1"># Display client information.</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_error_label</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_error_label</span><span class="o">.</span><span class="n">hide</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">search_button</span><span class="o">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">name_label</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">client</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">client</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">email_label</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span>
+            <span class="n">client</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Clear previous account rows.</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">account_table</span><span class="o">.</span><span class="n">setRowCount</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="c1"># Display all client accounts.</span>
+
+        <span class="k">for</span> <span class="n">account_data</span> <span class="ow">in</span> <span class="n">client</span><span class="p">[</span><span class="mi">4</span><span class="p">]:</span>
+
+            <span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span>
+
+                <span class="n">account_data</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+
+                <span class="n">account_data</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+
+                <span class="n">account_data</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+
+                <span class="n">AccountStatus</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">account_data</span><span class="p">[</span><span class="mi">3</span><span class="p">]))</span>
+
+            <span class="p">)</span>
+
+            <span class="n">row</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">account_table</span><span class="o">.</span><span class="n">rowCount</span><span class="p">()</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">account_table</span><span class="o">.</span><span class="n">insertRow</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+
+            <span class="c1"># Account number column.</span>
+
+            <span class="n">account_number_item</span> <span class="o">=</span> <span class="n">QTableWidgetItem</span><span class="p">(</span>
+                <span class="n">account</span><span class="o">.</span><span class="n">account_number</span>
+            <span class="p">)</span>
+
+            <span class="n">account_number_item</span><span class="o">.</span><span class="n">setTextAlignment</span><span class="p">(</span>
+                <span class="n">Qt</span><span class="o">.</span><span class="n">AlignmentFlag</span><span class="o">.</span><span class="n">AlignLeft</span>
+                <span class="o">|</span> <span class="n">Qt</span><span class="o">.</span><span class="n">AlignmentFlag</span><span class="o">.</span><span class="n">AlignVCenter</span>
+            <span class="p">)</span>
+
+            <span class="c1"># Store the actual account object in the table.</span>
+
+            <span class="n">account_number_item</span><span class="o">.</span><span class="n">setData</span><span class="p">(</span>
+                <span class="n">Qt</span><span class="o">.</span><span class="n">ItemDataRole</span><span class="o">.</span><span class="n">UserRole</span><span class="p">,</span>
+                <span class="n">account</span>
+            <span class="p">)</span>
+
+            <span class="c1"># Account balance column.</span>
+
+            <span class="n">balance_item</span> <span class="o">=</span> <span class="n">QTableWidgetItem</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"$</span><span class="si">{</span><span class="n">account</span><span class="o">.</span><span class="n">balance</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+
+            <span class="n">balance_item</span><span class="o">.</span><span class="n">setTextAlignment</span><span class="p">(</span>
+                <span class="n">Qt</span><span class="o">.</span><span class="n">AlignmentFlag</span><span class="o">.</span><span class="n">AlignRight</span>
+                <span class="o">|</span> <span class="n">Qt</span><span class="o">.</span><span class="n">AlignmentFlag</span><span class="o">.</span><span class="n">AlignVCenter</span>
+            <span class="p">)</span>
+
+            <span class="c1"># Account status column.</span>
+
+            <span class="n">status_item</span> <span class="o">=</span> <span class="n">QTableWidgetItem</span><span class="p">(</span>
+                <span class="n">account</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">name</span>
+            <span class="p">)</span>
+
+            <span class="n">status_item</span><span class="o">.</span><span class="n">setTextAlignment</span><span class="p">(</span>
+                <span class="n">Qt</span><span class="o">.</span><span class="n">AlignmentFlag</span><span class="o">.</span><span class="n">AlignCenter</span>
+            <span class="p">)</span>
+
+            <span class="c1"># Insert all three columns.</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">account_table</span><span class="o">.</span><span class="n">setItem</span><span class="p">(</span>
+                <span class="n">row</span><span class="p">,</span>
+                <span class="mi">0</span><span class="p">,</span>
+                <span class="n">account_number_item</span>
+            <span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">account_table</span><span class="o">.</span><span class="n">setItem</span><span class="p">(</span>
+                <span class="n">row</span><span class="p">,</span>
+                <span class="mi">1</span><span class="p">,</span>
+                <span class="n">balance_item</span>
+            <span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">account_table</span><span class="o">.</span><span class="n">setItem</span><span class="p">(</span>
+                <span class="n">row</span><span class="p">,</span>
+                <span class="mi">2</span><span class="p">,</span>
+                <span class="n">status_item</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClientServicesWindow.account_row_double_clicked">
+<a class="viewcode-back" href="../../api.html#ui.client_services_window.ClientServicesWindow.account_row_double_clicked">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">account_row_double_clicked</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">row</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">_column</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Open a transaction dialog for an active account."""</span>
+
+        <span class="n">account_item</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">account_table</span><span class="o">.</span><span class="n">item</span><span class="p">(</span>
+            <span class="n">row</span><span class="p">,</span>
+            <span class="mi">0</span>
+        <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">account_item</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+
+            <span class="k">return</span>
+
+        <span class="n">account</span> <span class="o">=</span> <span class="n">account_item</span><span class="o">.</span><span class="n">data</span><span class="p">(</span>
+            <span class="n">Qt</span><span class="o">.</span><span class="n">ItemDataRole</span><span class="o">.</span><span class="n">UserRole</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Only active accounts can be processed.</span>
+
+        <span class="k">if</span> <span class="n">account</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="n">AccountStatus</span><span class="o">.</span><span class="n">ACTIVE</span><span class="p">:</span>
+
+            <span class="k">return</span>
+
+        <span class="c1"># Open transaction dialog.</span>
+
+        <span class="n">dialog</span> <span class="o">=</span> <span class="n">ClientTransactionDialog</span><span class="p">(</span><span class="n">account</span><span class="p">)</span>
+
+        <span class="n">dialog_result</span> <span class="o">=</span> <span class="n">dialog</span><span class="o">.</span><span class="n">exec</span><span class="p">()</span>
+
+        <span class="c1"># Update balance if the dialog returns status 0.</span>
+
+        <span class="k">if</span> <span class="n">dialog_result</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+
+            <span class="n">balance_item</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">account_table</span><span class="o">.</span><span class="n">item</span><span class="p">(</span>
+                <span class="n">row</span><span class="p">,</span>
+                <span class="mi">1</span>
+            <span class="p">)</span>
+
+            <span class="n">balance_item</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"$</span><span class="si">{</span><span class="n">account</span><span class="o">.</span><span class="n">balance</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClientServicesWindow.clear_form">
+<a class="viewcode-back" href="../../api.html#ui.client_services_window.ClientServicesWindow.clear_form">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clear_form</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Clear all information and restore the initial state."""</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">initialize_widgets</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="ClientServicesWindow.show_about_dialog">
+<a class="viewcode-back" href="../../api.html#ui.client_services_window.ClientServicesWindow.show_about_dialog">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_about_dialog</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Display the About dialog."""</span>
+
+        <span class="n">about_dialog</span> <span class="o">=</span> <span class="n">AboutDialog</span><span class="p">()</span>
+
+        <span class="n">about_dialog</span><span class="o">.</span><span class="n">exec</span><span class="p">()</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yarrow-Mullein Bank.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
