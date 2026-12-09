@@ -1,3 +1,0 @@
-      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
-     1987       1    1987      23932  cons0     197611   Nov 27 /usr/bin/bash
-     2545    1987    2545      38940  cons0     197611 18:51:30 /usr/bin/PS

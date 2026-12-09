@@ -1,0 +1,41 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution and build files
+build/
+*.spec~
+
+# Temporary and log files
+*.log
+*.tmp
+*.bak
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Python packaging files
+*.egg-info/
+.eggs/
+wheels/
+
+# Sphinx temporary files
+docs/source/_build/
