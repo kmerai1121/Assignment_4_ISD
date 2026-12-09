@@ -1,19 +1,13 @@
 
-BankAccount Manager Documentation
-=================================
+Yarrow-Mullein Bank - Client Services
+=====================================
 
-Welcome to the BankAccount Manager documentation.
-
-This documentation describes the packages, modules, classes, methods,
-and accessible members used in the BankAccount Manager application.
-
-It is generated using Sphinx and the Read the Docs theme.
-
-Contents
---------
+Welcome to the documentation for the
+Yarrow-Mullein Bank Client Services application.
 
 .. toctree::
-   :maxdepth: 3
-   :caption: API Documentation
+   :maxdepth: 2
+   :caption: Contents:
 
    api
+
