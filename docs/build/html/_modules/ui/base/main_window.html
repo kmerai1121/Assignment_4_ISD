@@ -42,7 +42,6 @@
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../api.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api.html#api-documentation">API Documentation</a></li>
 </ul>
 
         </div>
@@ -93,12 +92,10 @@
                                <span class="n">QSizePolicy</span><span class="p">)</span>
 
 <div class="viewcode-block" id="MainWindow">
-<a class="viewcode-back" href="../../../api.html#ui.client_services_window.MainWindow">[docs]</a>
+<a class="viewcode-back" href="../../../api.html#ui.base.main_window.MainWindow">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MainWindow</span><span class="p">(</span><span class="n">QMainWindow</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Represents a main window for looking up BankAccounts."""</span>
 
-<div class="viewcode-block" id="MainWindow.__init__">
-<a class="viewcode-back" href="../../../api.html#ui.client_services_window.MainWindow.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Initializes a new instance of the LookupWindow class."""</span>
 
@@ -124,8 +121,7 @@
         <span class="n">root_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_search_error_label</span><span class="p">)</span>
 
         <span class="n">root_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__initialize_client_groupbox</span><span class="p">())</span>
-        <span class="n">root_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__initialize_accounts_table_groupbox</span><span class="p">())</span></div>
-
+        <span class="n">root_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__initialize_accounts_table_groupbox</span><span class="p">())</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__initialize_menu_bar</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Initializes the menu bar."""</span>
@@ -241,7 +237,7 @@
         <span class="k">return</span> <span class="n">groupbox</span>
 
 <div class="viewcode-block" id="MainWindow.keyPressEvent">
-<a class="viewcode-back" href="../../../api.html#ui.client_services_window.MainWindow.keyPressEvent">[docs]</a>
+<a class="viewcode-back" href="../../../api.html#ui.base.main_window.MainWindow.keyPressEvent">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">keyPressEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Handles the key press event of the window.</span>
 

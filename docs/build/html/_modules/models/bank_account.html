@@ -42,7 +42,6 @@
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../api.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../api.html#api-documentation">API Documentation</a></li>
 </ul>
 
         </div>
@@ -83,8 +82,6 @@
 <a class="viewcode-back" href="../../api.html#models.bank_account.BankAccount">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BankAccount</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Represents one bank account"""</span>
-<div class="viewcode-block" id="BankAccount.__init__">
-<a class="viewcode-back" href="../../api.html#models.bank_account.BankAccount.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                  <span class="n">account_number</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
                  <span class="n">client_number</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -102,8 +99,7 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">AccountStatus</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Account balance cannot be negative"</span><span class="p">)</span></div>
-
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Account balance cannot be negative"</span><span class="p">)</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_valid_amount</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Decimal</span><span class="p">:</span>
